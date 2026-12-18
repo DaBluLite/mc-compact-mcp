@@ -1,0 +1,7 @@
+**
+!Dockerfile
+!pyproject.toml
+!uv.lock
+!src/
+!src/mc_compact/
+!src/mc_compact/*.py

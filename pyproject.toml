@@ -1,0 +1,30 @@
+[project]
+name = "mc-compact-mcp"
+version = "0.1.0"
+description = "MCP server for Monsieur Cuisine Compact recipe creation and private publishing"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.30,<2",
+    "starlette>=0.49,<2",
+    "uvicorn>=0.35,<1",
+    "httpx>=0.27,<1",
+    "monsieur-cuisine-cli==0.0.6",
+    "pydantic>=2.10,<3",
+    "filelock>=3.16,<4",
+]
+
+[project.scripts]
+mc-compact-mcp = "mc_compact.server:main"
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "mc_compact"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.11"]
+
+[tool.ruff]
+line-length = 100
